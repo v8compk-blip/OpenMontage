@@ -15,6 +15,7 @@ import { HeroTitle } from "./components/HeroTitle";
 import { ProductReveal, ProductRevealProps } from "./components/ProductReveal";
 import { CaptionOverlay, WordCaption } from "./components/CaptionOverlay";
 import { CollageBurst, CollageBurstProps } from "./CollageBurst";
+import { AasmanNeela, AASMAN_DURATION, AASMAN_FPS } from "./AasmanNeela";
 import { LyricOverlay, LyricOverlayProps, calculateLyricOverlayMetadata } from "./LyricOverlay";
 
 // ---------------------------------------------------------------------------
@@ -331,6 +332,14 @@ export const Root: React.FC = () => {
           fadeOutSeconds: 1.5,
           overlay: true,
         } as EndTagProps}
+      />
+      <Composition
+        id="AasmanNeela"
+        component={AasmanNeela}
+        durationInFrames={AASMAN_DURATION}
+        fps={AASMAN_FPS}
+        width={1080}
+        height={1920}
       />
     </>
   );
