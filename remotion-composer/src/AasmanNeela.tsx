@@ -1,6 +1,8 @@
 import React from "react";
 import {
   AbsoluteFill,
+  Audio,
+  staticFile,
   Sequence,
   interpolate,
   interpolateColors,
@@ -27,12 +29,12 @@ const { fontFamily: NASKH } = loadNaskh("normal", {
 // ---------------------------------------------------------------------------
 export const AASMAN_FPS = 30;
 const S = {
-  hook: [0, 150],
-  white: [150, 390],
-  waves: [390, 720],
-  scatter: [720, 1110],
-  aha: [1110, 1410],
-  sunset: [1410, 1650],
+  hook: [0, 200],
+  white: [200, 500],
+  waves: [500, 830],
+  scatter: [830, 1280],
+  aha: [1280, 1590],
+  sunset: [1590, 1980],
 } as const;
 export const AASMAN_DURATION = S.sunset[1];
 
@@ -47,14 +49,14 @@ const GOLD = "#FFC861";
 /** Continuous sky behind every scene: day -> night lab -> day -> sunset. */
 const Sky: React.FC = () => {
   const f = useCurrentFrame();
-  const stops = [0, 140, 185, 1140, 1360, 1440, 1540, 1650];
+  const stops = [0, 190, 235, 1290, 1510, 1600, 1760, 1980];
   const top = interpolateColors(f, stops, [
     "#2F8BE6", "#2F8BE6", "#070B1F", "#070B1F", "#2F8BE6", "#2F8BE6", "#3A2A73", "#241036",
   ]);
   const bottom = interpolateColors(f, stops, [
     "#BFE6FF", "#BFE6FF", "#151E46", "#151E46", "#BFE6FF", "#BFE6FF", "#FF8A3D", "#E0412E",
   ]);
-  const night = interpolate(f, [140, 185, 1140, 1300], [0, 1, 1, 0], {
+  const night = interpolate(f, [190, 235, 1290, 1450], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -209,7 +211,7 @@ const Hook: React.FC = () => {
   const q = spring({ frame: f - 4, fps, config: { damping: 7, stiffness: 90 } });
   const wobble = Math.sin(f / 9) * 4 * q;
   return (
-    <SceneFade duration={150}>
+    <SceneFade duration={200}>
       {/* drifting clouds */}
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <defs>
@@ -251,8 +253,8 @@ const Hook: React.FC = () => {
       <Captions
         accent="#7FD6FF"
         lines={[
-          { t: 30, text: "آپ نے ہزار بار آسمان دیکھا ہوگا…" },
-          { t: 75, text: "لیکن کبھی سوچا، یہ *نیلا* ہی کیوں ہے؟" },
+          { t: 10, text: "آپ نے ہزار بار آسمان دیکھا ہوگا…" },
+          { t: 98, text: "لیکن کبھی سوچا، یہ *نیلا* ہی کیوں ہے؟" },
         ]}
       />
     </SceneFade>
@@ -269,7 +271,7 @@ const WhiteLight: React.FC = () => {
   const beam = interpolate(f, [15, 55], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
   const beamLen = 330;
   return (
-    <SceneFade duration={240}>
+    <SceneFade duration={300}>
       <Headline text="*سفید* روشنی = سارے رنگ" accent="#FFFFFF" size={78} />
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <defs>
@@ -297,7 +299,7 @@ const WhiteLight: React.FC = () => {
           stroke="#fff" strokeWidth={22} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 16px #fff)" }} />
         {/* rainbow fan out of the prism */}
         {RAINBOW.map((c, i) => {
-          const p = interpolate(f, [60 + i * 6, 110 + i * 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          const p = interpolate(f, [150 + i * 6, 200 + i * 6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
           const x0 = 640, y0 = 1020;
           const x1 = 1040, y1 = 1000 + i * 48;
           return (
@@ -314,8 +316,8 @@ const WhiteLight: React.FC = () => {
       <Captions
         accent="#FFFFFF"
         lines={[
-          { t: 20, text: "سورج کی روشنی نیلی نہیں، *سفید* ہوتی ہے۔" },
-          { t: 100, text: "اور اس میں *سارے رنگ* چھپے ہوتے ہیں۔" },
+          { t: 12, text: "سورج کی روشنی نیلی نہیں، *سفید* ہوتی ہے۔" },
+          { t: 178, text: "اور اس میں *سارے رنگ* چھپے ہوتے ہیں۔" },
         ]}
       />
     </SceneFade>
@@ -395,7 +397,7 @@ const Scatter: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const redX = interpolate(f, [25, 95], [-40, 1120], clamp);
-  const counter = spring({ frame: f - 225, fps, config: { damping: 9, stiffness: 110 } });
+  const counter = spring({ frame: f - 290, fps, config: { damping: 9, stiffness: 110 } });
 
   const background = new Array(26).fill(0).map((_, i) => ({
     x: 60 + random(`mx${i}`) * 960,
@@ -404,7 +406,7 @@ const Scatter: React.FC = () => {
   }));
 
   return (
-    <SceneFade duration={390}>
+    <SceneFade duration={450}>
       <Headline text="ہوا کے ذرّے *نیلا* بکھیرتے ہیں" accent={BLUE} size={84} />
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         {/* red light passes straight through */}
@@ -461,9 +463,9 @@ const Scatter: React.FC = () => {
       <Captions
         accent={BLUE}
         lines={[
-          { t: 15, text: "فضا میں ہوا کے ننھے ذرّے ہوتے ہیں۔" },
-          { t: 130, text: "یہ *نیلی روشنی* کو سرخ سے تقریباً *۵ گنا زیادہ*" },
-          { t: 230, text: "ہر طرف بکھیر دیتے ہیں!" },
+          { t: 12, text: "روشنی فضا سے ٹکراتی ہے، جہاں ہوا کے ننھے ذرّے ہیں۔" },
+          { t: 156, text: "یہ *نیلی روشنی* کو سرخ سے تقریباً *۵ گنا زیادہ*" },
+          { t: 351, text: "ہر طرف بکھیر دیتے ہیں!" },
         ]}
       />
     </SceneFade>
@@ -481,7 +483,7 @@ const Aha: React.FC = () => {
   const check = spring({ frame: f - 200, fps, config: { damping: 10, stiffness: 120 } });
   const blink = f % 110 > 104 ? 0.15 : 1;
   return (
-    <SceneFade duration={300}>
+    <SceneFade duration={310}>
       <Headline text="بکھری نیلی روشنی = *نیلا آسمان*" accent="#082152" size={80} />
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         {/* stream of blue light arriving from every direction */}
@@ -518,9 +520,9 @@ const Aha: React.FC = () => {
       <Captions
         accent="#7FD6FF"
         lines={[
-          { t: 15, text: "ہم جدھر بھی دیکھیں، بکھری نیلی روشنی" },
-          { t: 85, text: "ہماری آنکھوں تک پہنچتی ہے…" },
-          { t: 170, text: "اور پورا آسمان *نیلا* نظر آتا ہے!" },
+          { t: 10, text: "ہم جدھر بھی دیکھیں، بکھری نیلی روشنی" },
+          { t: 117, text: "ہماری آنکھوں تک پہنچتی ہے…" },
+          { t: 196, text: "اور پورا آسمان *نیلا* نظر آتا ہے!" },
         ]}
       />
     </SceneFade>
@@ -533,12 +535,12 @@ const Aha: React.FC = () => {
 const Sunset: React.FC = () => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const sunY = interpolate(f, [0, 150], [700, 1230], { ...clamp, easing: Easing.inOut(Easing.sin) });
-  const sunColor = interpolateColors(f, [0, 150], ["#FFE27A", "#FF5A2E"]);
-  const cta = spring({ frame: f - 165, fps, config: { damping: 13, stiffness: 110 } });
-  const captionsOut = interpolate(f, [155, 170], [1, 0], clamp);
+  const sunY = interpolate(f, [0, 300], [700, 1230], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const sunColor = interpolateColors(f, [0, 300], ["#FFE27A", "#FF5A2E"]);
+  const cta = spring({ frame: f - 288, fps, config: { damping: 13, stiffness: 110 } });
+  const captionsOut = interpolate(f, [272, 286], [1, 0], clamp);
   return (
-    <SceneFade duration={240}>
+    <SceneFade duration={390}>
       <Headline text="اور *شام* کو؟" accent={GOLD} />
       <svg width={1080} height={1920} style={{ position: "absolute" }}>
         <defs>
@@ -555,9 +557,9 @@ const Sunset: React.FC = () => {
         <Captions
           accent={GOLD}
           lines={[
-            { t: 10, text: "شام کو روشنی کا سفر لمبا ہو جاتا ہے،" },
-            { t: 60, text: "نیلا راستے میں ہی بکھر جاتا ہے…" },
-            { t: 105, text: "اور ہم تک پہنچتے ہیں *سرخ اور نارنجی*!" },
+            { t: 44, text: "شام کو روشنی کا سفر لمبا ہو جاتا ہے،" },
+            { t: 122, text: "نیلا راستے میں ہی بکھر جاتا ہے…" },
+            { t: 207, text: "اور ہم تک پہنچتے ہیں *سرخ اور نارنجی*!" },
           ]}
         />
       </div>
@@ -591,6 +593,68 @@ const Sunset: React.FC = () => {
   );
 };
 
+
+// ---------------------------------------------------------------------------
+// Sound: voiceover (ElevenLabs), procedural SFX and music bed
+// ---------------------------------------------------------------------------
+const VO: [string, number][] = [
+  ["vo1.mp3", 9],
+  ["vo2.mp3", 212],
+  ["vo4.mp3", 842],
+  ["vo5.mp3", 1289],
+  ["vo6.mp3", 1599],
+];
+const VO_LEN: Record<string, number> = { "vo1.mp3": 179, "vo2.mp3": 280, "vo4.mp3": 405, "vo5.mp3": 282, "vo6.mp3": 355 };
+
+const PING_HITS = [58.75, 103.75, 113.75, 145.6, 156.25, 206.25, 211.25].map((h) => Math.round(830 + h));
+const SFX: [string, number, number][] = [
+  ["wind", 0, 0.25],
+  ["pop_boing", 4, 0.55],
+  ["whoosh", 20, 0.35],
+  ["whoosh_deep", 188, 0.5],
+  ["shimmer", 215, 0.35],
+  ["chimes", 350, 0.45],
+  ["whoosh", 492, 0.4],
+  ["hum_low", 570, 0.3],
+  ["hum_high", 670, 0.25],
+  ["whoosh", 822, 0.4],
+  ["laser", 855, 0.35],
+  ...PING_HITS.map((f) => ["ping", f, 0.3] as [string, number, number]),
+  ["impact_ding", 1120, 0.5],
+  ["whoosh", 1272, 0.4],
+  ["swell", 1280, 0.3],
+  ["success", 1480, 0.45],
+  ["whoosh_warm", 1582, 0.4],
+  ["sunset_tone", 1590, 0.25],
+  ["cta_bell", 1878, 0.55],
+];
+
+/** True while any voiceover clip is speaking (used to duck the music). */
+const voActive = (f: number) => VO.some(([n, at]) => f >= at - 6 && f <= at + VO_LEN[n] + 6);
+
+const Soundtrack: React.FC = () => (
+  <>
+    <Audio
+      src={staticFile("aasman/music.wav")}
+      volume={(f) => {
+        const base = voActive(f) ? 0.11 : 0.28;
+        const fadeOut = interpolate(f, [AASMAN_DURATION - 60, AASMAN_DURATION], [1, 0], clamp);
+        return base * fadeOut;
+      }}
+    />
+    {VO.map(([name, at]) => (
+      <Sequence key={name} from={at}>
+        <Audio src={staticFile(`aasman/${name}`)} volume={1} />
+      </Sequence>
+    ))}
+    {SFX.map(([name, at, vol], i) => (
+      <Sequence key={`${name}-${i}`} from={at}>
+        <Audio src={staticFile(`aasman/${name}.wav`)} volume={vol} />
+      </Sequence>
+    ))}
+  </>
+);
+
 // ---------------------------------------------------------------------------
 // Composition
 // ---------------------------------------------------------------------------
@@ -599,6 +663,7 @@ export const AasmanNeela: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <Sky />
+      <Soundtrack />
       <Sequence {...seq("hook")}><Hook /></Sequence>
       <Sequence {...seq("white")}><WhiteLight /></Sequence>
       <Sequence {...seq("waves")}><Waves /></Sequence>
